@@ -43,7 +43,7 @@ function ornament(x, y, radius, color, symbol) {
   ctx.fillText(symbol, x, y + 20);
 }
 
-function paint(wishes, motifs, artwork) {
+function paint(wishes, motifs, artwork, recipient = '') {
   ctx.fillStyle = '#f6e8cd';
   ctx.fillRect(0, 0, 1080, 900);
   ctx.textAlign = 'center';
@@ -74,12 +74,19 @@ function paint(wishes, motifs, artwork) {
   ctx.fillStyle = '#27453a';
   ctx.font = 'bold 68px Georgia';
   ctx.fillText('Wesołych Świąt!', 540, 639, 950);
+  if (recipient) {
+    ctx.fillStyle = '#873a36';
+    ctx.font = 'bold 38px Georgia';
+    ctx.fillText(recipient, 540, 694, 900);
+    ctx.fillStyle = '#27453a';
+  }
   ctx.font = '36px Georgia';
   const lines = wrap(wishes, 900);
-  const lineHeight = Math.min(42, 168 / lines.length);
+  const lineHeight = Math.min(42, (recipient ? 132 : 168) / lines.length);
+  const firstLine = recipient ? 744 : 715;
   ctx.font = Math.min(36, lineHeight * .86) + 'px Georgia';
-  lines.forEach((line, index) => ctx.fillText(line, 540, 715 + index * lineHeight, 900));
-  canvas.setAttribute('aria-label', 'Kartka bożonarodzeniowa. Wesołych Świąt! ' + wishes);
+  lines.forEach((line, index) => ctx.fillText(line, 540, firstLine + index * lineHeight, 900));
+  canvas.setAttribute('aria-label', ['Kartka bożonarodzeniowa.', recipient, 'Wesołych Świąt!', wishes].filter(Boolean).join(' '));
 }
 
 function loadArtwork(base64) {
@@ -110,7 +117,7 @@ form.addEventListener('submit', async (event) => {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error);
     const artwork = await loadArtwork(result.artwork);
-    paint(result.wishes, result.motifs, artwork);
+    paint(result.wishes, result.motifs, artwork, data.recipient.trim());
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
     if (!blob) throw new Error('Nie udało się przygotować pliku PNG.');
     if (cardBlob) URL.revokeObjectURL(download.href);
