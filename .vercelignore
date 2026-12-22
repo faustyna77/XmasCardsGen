@@ -1,0 +1,6 @@
+.env
+.env.*
+.agents
+context
+server.test.js
+skills-lock.json

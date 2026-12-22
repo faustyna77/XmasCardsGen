@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XmasCardsGen — kartki na Boże Narodzenie</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">✦ XmasCardsGen</p>
+      <h1>Kartka świąteczna<br>dla kogoś wyjątkowego</h1>
+      <p>Dodaj dziedzinę odbiorcy, a kartka i życzenia będą do niej nawiązywać.</p>
+    </header>
+    <div class="workspace">
+      <form>
+        <label for="recipient">Dla kogo?</label>
+        <input id="recipient" name="recipient" placeholder="np. dla Ani" maxlength="60" required>
+        <label for="field">Czym się zajmuje?</label>
+        <input id="field" name="field" placeholder="np. studiuje informatykę" maxlength="100" required>
+        <button id="generate" type="submit">Wygeneruj kartkę</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+      <section aria-label="Podgląd kartki">
+        <canvas width="1080" height="900" role="img" aria-label="Przykładowa kartka bożonarodzeniowa"></canvas>
+        <div id="actions" hidden>
+          <button id="copy" type="button">Kopiuj obraz</button>
+          <a id="download" download="kartka-bozonarodzeniowa.png">Pobierz PNG</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
